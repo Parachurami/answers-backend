@@ -40,6 +40,8 @@ func (app *application) Mount() http.Handler {
 		service := answer.NewService(store)
 		handler := answer.NewHandler(service)
 		r.Post("/submit", handler.SubmitQuestion)
+		r.Get("/questions", handler.GetQuestions)
+
 	})
 
 	return router

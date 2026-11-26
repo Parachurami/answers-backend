@@ -10,6 +10,7 @@ import (
 
 type Service interface {
 	AddQuestion(*types.SubmitQuestionParams) error
+	GetQuestions() ([]types.Question, error)
 }
 
 type svc struct {
@@ -31,4 +32,13 @@ func (s *svc) AddQuestion(params *types.SubmitQuestionParams) error {
 		return errors.New("Error submitting answer")
 	}
 	return nil
+}
+
+func (s *svc) GetQuestions() ([]types.Question, error) {
+	data, err := s.store.GetQuestions()
+	if err != nil {
+		log.Printf("Could not get questions in the questions service: %v\n", err.Error())
+		return nil, errors.New("Could not get questions")
+	}
+	return data, nil
 }

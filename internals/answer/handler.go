@@ -48,3 +48,25 @@ func (h *handler) SubmitQuestion(res http.ResponseWriter, req *http.Request) {
 	})
 
 }
+
+func (h *handler) GetQuestions(res http.ResponseWriter, req *http.Request) {
+	data, err := h.service.GetQuestions()
+	if err != nil {
+		res.Header().Set("content-type", "application/json")
+		res.WriteHeader(500)
+		json.NewEncoder(res).Encode(map[string]any{
+			"status":  500,
+			"message": "Internal Server Error",
+		})
+		return
+	}
+
+	res.Header().Set("content-type", "application/json")
+	res.WriteHeader(200)
+	json.NewEncoder(res).Encode(map[string]any{
+		"status":  200,
+		"message": "Success",
+		"data":    data,
+	})
+
+}

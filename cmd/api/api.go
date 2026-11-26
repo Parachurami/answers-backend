@@ -9,6 +9,7 @@ import (
 	"github.com/Parachurami/internals/store"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+	"github.com/go-chi/cors"
 )
 
 type application struct {
@@ -27,7 +28,13 @@ func (app *application) Mount() http.Handler {
 	router := chi.NewRouter()
 	router.Use(middleware.Logger)
 	router.Use(middleware.Recoverer)
-
+	router.Use(cors.Handler(cors.Options{
+		AllowedOrigins:   []string{"*"}, // or []string{"https://your-site.com"}
+		AllowedMethods:   []string{"GET", "POST", "OPTIONS"},
+		AllowedHeaders:   []string{"Accept", "Content-Type"},
+		AllowCredentials: false,
+		MaxAge:           300, // seconds the browser may cache the preflight
+	}))
 	router.Route("/api", func(r chi.Router) {
 		store := store.NewStore(app.db)
 		service := answer.NewService(store)
